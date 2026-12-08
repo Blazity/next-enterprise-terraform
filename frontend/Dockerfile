@@ -1,5 +1,5 @@
 # Stage 1/4
-FROM node:18-alpine AS base
+FROM node:24-alpine AS base
 
 # Stage 2/4
 FROM base AS deps

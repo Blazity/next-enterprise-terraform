@@ -5,7 +5,7 @@ on:
 
 env:
   TERRAFORM_ROOT: ./terraform/dev
-  NODE_VERSION: 18
+  NODE_VERSION: 24
   ENV: dev
 
   S3_STORYBOOK_BUCKET_NAME: ${{ vars.S3_STORYBOOK_BUCKET_NAME }}
