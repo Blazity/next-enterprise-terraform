@@ -6,7 +6,7 @@ on:
 env:
   TERRAFORM_ROOT: ./terraform/dev
   DOCKER_ENV: production
-  NODE_VERSION: 18
+  NODE_VERSION: 24
   TF_VAR_docker_image_tag: ${{ github.sha }}
   AWS_TERRAFORM_BUCKET_NAME: ${{ vars.AWS_TERRAFORM_BUCKET_NAME }}
   AWS_REGION: ${{ vars.AWS_REGION }}

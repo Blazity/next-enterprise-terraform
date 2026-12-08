@@ -7,7 +7,7 @@ env:
   CLOUDFRONT_FRONTEND_DISTRIBUTION_ID: # to be set during the bulid
   ECR_REPO_FRONTEND_NAME: # to be set on initial infrastructure setup
   TERRAFORM_ROOT: ./terraform/dev
-  NODE_VERSION: 20
+  NODE_VERSION: 24
   ENV: dev
   AWS_TERRAFORM_BUCKET_NAME: ${{ vars.AWS_TERRAFORM_BUCKET_NAME }}
 
