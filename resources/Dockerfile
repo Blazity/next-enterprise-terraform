@@ -1,5 +1,5 @@
 # Stage 1/4
-FROM node:22-alpine AS base
+FROM node:24-alpine AS base
 
 # Stage 2/4
 FROM base AS deps
@@ -13,7 +13,8 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 # Confirm pnpm works
 RUN pnpm --version
 
-COPY package.json pnpm-lock.yaml* ./
+# pnpm reads overrides and allowed build scripts from pnpm-workspace.yaml, so a frozen install needs it.
+COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml* ./
 RUN pnpm i --frozen-lockfile;
 
 # Stage 3/4
