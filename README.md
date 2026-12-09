@@ -19,12 +19,14 @@ A part of the [next-enterprise][next-enterprise] tooling.
   - [Lack of Standardization across projects](#2-lack-of-standardization-across-projects)
   - [Production Readiness is an afterthought](#3-production-readiness-is-an-afterthought)
 - [Architecture](#architecture)
+- [Documentation](#documentation)
 - [Installation and setup](#installation-and-setup)
   - [Prerequisites](#prerequisites)
     - [AWS Account](#1-aws-account)
     - [GitHub Access](#2-github-access)
     - [GitHub CLI (gh)](#3-github-cli-gh)
     - [Go (Golang)](#4-go-golang)
+    - [Git and Node.js](#5-git-and-nodejs)
   - [Install the Enterprise CLI](#install-the-enterprise-cli)
 - [Setup and Deployment](#setup-and-deployment)
 - [CLI](#cli)
@@ -138,6 +140,19 @@ Technical debt accumulates at the infrastructure level — where it is most cost
   - Redis Cluster for caching
   - other
 
+**CI/CD (GitHub Actions) included:**
+
+- Deploying the application
+- Deploying the Storybook
+- Destroying the stack
+
+## Documentation
+
+The documentation site describes the CLI and the AWS setup step by step, with videos:
+
+- [Enterprise CLI (docs.blazity.com)](https://docs.blazity.com/next-enterprise/deployments/enterprise-cli)
+- [Amazon Web Services provider (docs.blazity.com)](https://docs.blazity.com/next-enterprise/deployments/amazon-web-services)
+
 ## Installation and setup
 
 To enable fully automated, production-grade deployments without manual infrastructure work, this project provides an Enterprise CLI.
@@ -151,11 +166,10 @@ Before installing the Enterprise CLI, ensure you have the following:
 #### 1. AWS Account
 
 - An active AWS account
-- An IAM user with programmatic access
-- AWS CLI configured locally (`aws configure`)
+- An IAM user with programmatic access: its access key ID and secret access key. The CLI asks for them and stores them as GitHub Actions secrets in the new repository
 - Sufficient permissions to provision infrastructure (IAM, networking, compute, etc.)
 
-You can verify configuration with:
+The AWS CLI is optional. With it configured locally (`aws configure`) you can check the credentials with:
 
 ```bash
 aws sts get-caller-identity
@@ -172,6 +186,8 @@ aws sts get-caller-identity
 The Enterprise CLI depends on GitHub CLI.
 
 **Install (macOS):**
+
+On macOS the installer requires [Homebrew](https://brew.sh/) and checks that `gh` and `go` were installed with it.
 
 ```bash
 brew install gh
@@ -213,14 +229,19 @@ If you see:
 ✗ Error: go is not installed.
 ```
 
-Install Go and ensure it is available in your system PATH.
+Install Go and ensure it is available in your system PATH. On macOS, install it with `brew install go`.
+
+#### 5. Git and Node.js
+
+- `git`: the CLI runs inside a Git repository and pushes it to the new GitHub repository
+- Node.js with `npx`: the CLI uses it to update `next.config.ts`
 
 ### Install the Enterprise CLI
 
 Open your terminal and run:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/sdasd/install.sh | sh
+curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/Blazity/enterprise-cli/refs/heads/main/install.sh | sh
 ```
 
 After installation, verify that the Enterprise CLI is available:
@@ -244,7 +265,7 @@ After installing and verifying the Enterprise CLI, follow the steps below to pro
 
 ### 1. Prepare AWS Infrastructure
 
-Run the following command inside your project directory:
+Run the following command from the root of your Next.js project. It must be a Git repository: a clone of [next-enterprise][next-enterprise], or another Next.js application with a `next.config.ts` (the CLI asks which one you use).
 
 ```bash
 enterprise prepare aws
@@ -269,7 +290,7 @@ Follow the interactive instructions displayed in the terminal.
 
 1.  Open the newly created GitHub repository.
 2.  Navigate to **Actions**.
-3.  Locate and run (or monitor) the **Deploy Stack** workflow.
+3.  Locate and run (or monitor) the **Deploy stack [dev]** workflow.
 
 **The GitHub Actions pipeline will:**
 
@@ -356,29 +377,6 @@ This command initializes cloud provider configuration, generates the
 required Infrastructure as Code (Terraform) setup, and prepares CI/CD
 integration for automated deployment.
 
-
-### CLI Command: `enterprise help`
-
-Displays help information about the Enterprise CLI or a specific command.
-
-This command provides usage instructions, available subcommands, flags, and additional details required to operate the CLI effectively.
-
----
-
-#### Usage
-
-``` bash
-enterprise help
-```
-
-or
-
-``` bash
-enterprise [command] --help
-```
-
-Displays general help information, including available commands.
-
 ---
 
 #### Usage
@@ -403,7 +401,7 @@ This command will:
 
 -   Initialize AWS configuration
 -   Generate Terraform infrastructure templates
--   Configure Github creadentials
+-   Configure GitHub credentials
 -   Prepare GitHub Actions integration
 -   Bootstrap deployment configuration
 
@@ -424,6 +422,28 @@ For detailed options:
 enterprise prepare aws --help
 ```
 
+### CLI Command: `enterprise help`
+
+Displays help information about the Enterprise CLI or a specific command.
+
+This command provides usage instructions, available subcommands, flags, and additional details required to operate the CLI effectively.
+
+---
+
+#### Usage
+
+``` bash
+enterprise help
+```
+
+or
+
+``` bash
+enterprise [command] --help
+```
+
+Displays general help information, including available commands.
+
 
 ## Troubleshooting
 
@@ -440,7 +460,7 @@ Error:
 
 Solution:
 
-Install GitHub CLI: Verify instalation with the steps in section [GitHub CLI (gh)](#3-github-cli-gh)
+Install GitHub CLI: Verify installation with the steps in section [GitHub CLI (gh)](#3-github-cli-gh)
 
 ---
 
@@ -450,7 +470,7 @@ Error:
 
     ✗ Error: go is not installed.
 
-Solution: Verify instalation with the steps in section [Go (Golang)](#4-go-golang)
+Solution: Verify installation with the steps in section [Go (Golang)](#4-go-golang)
 
 ---
 
@@ -492,7 +512,7 @@ Returns "command not found":
 
 #### 5. GitHub Actions Deployment Fails
 
-If the **Deploy Stack** workflow fails:
+If the **Deploy stack [dev]** workflow fails:
 
 1.  Open the GitHub repository
 2.  Navigate to **Actions**
